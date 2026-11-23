@@ -1,0 +1,27 @@
+@keyframes xd {
+    0% {
+        background-color: cornflowerblue;
+        color: white;
+        transform: scale(1) translateY(0);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+    50% {
+        transform: scale(1.07) translateY(-3px) rotate3d(1, 0, 1, 70deg);
+    }
+    100% {
+        background-color: #9b11c6;
+        color: #fff;
+        transform: scale(1.04) translateY(-2px);
+        box-shadow: 0 8px 18px rgba(155, 17, 198, 0.35);
+    }
+}
+
+button {
+    background-color: cornflowerblue;
+    color: white;
+    transform: scale(1) translateY(0);
+}
+
+button:hover {
+    animation: xd 0.8s ease forwards;
+}
