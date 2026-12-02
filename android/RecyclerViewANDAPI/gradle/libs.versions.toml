@@ -10,6 +10,8 @@ activityKtx = "1.13.0"
 constraintlayout = "2.2.2"
 picassoVersion = "2.8"
 retrofit = "3.0.0"
+ksp = "2.3.13"
+room = "2.8.5"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -23,7 +25,11 @@ androidx-constraintlayout = { group = "androidx.constraintlayout", name = "const
 picasso = {group = "com.squareup.picasso", name = "picasso", version.ref="picassoVersion"}
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
