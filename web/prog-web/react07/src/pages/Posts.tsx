@@ -30,7 +30,7 @@ export default function Posts() {
     }
     return (
         !posts? <Loading/> : <div>
-        <Container>
+        <Container style={{marginTop: "2rem", display: "flex", flexDirection: "column", gap: "1rem"}}>
             <Table stickyHeader>
                 <TableHead>
                     <TableRow>

@@ -1,4 +1,5 @@
 {
     "url": "https://jsonplaceholder.typicode.com/",
-    "posts" : "https://jsonplaceholder.typicode.com/posts/"
+    "posts" : "https://jsonplaceholder.typicode.com/posts/",
+    "todos" : "https://jsonplaceholder.typicode.com/todos/"
 }
