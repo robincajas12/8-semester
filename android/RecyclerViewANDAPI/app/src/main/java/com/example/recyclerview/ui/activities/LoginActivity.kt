@@ -3,11 +3,17 @@ package com.example.recyclerview.ui.activities
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.example.recyclerview.R
 import com.example.recyclerview.databinding.ActivityLoginBinding
 import com.example.recyclerview.logic.users.LoginUserUseCase
 import com.example.recyclerview.logic.users.RegisterUserUseCase
+import com.example.recyclerview.ui.viewmodels.LoginData
+import com.example.recyclerview.ui.viewmodels.LoginViewModel
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthException
 import kotlinx.coroutines.CoroutineScope
@@ -17,13 +23,34 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
 class LoginActivity : AppCompatActivity() {
-
+        private  val loginViewModel: LoginViewModel by viewModels()
     private lateinit var binding: ActivityLoginBinding
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val auth = FirebaseAuth.getInstance()
     private val loginUserCase by lazy { LoginUserUseCase(auth) }
     private val registerUserCase by lazy { RegisterUserUseCase(auth) }
+    private fun initObservers(){
+        loginViewModel.message.observe(this){ valor ->
+            Snackbar.make(binding.root, valor, Snackbar.LENGTH_LONG).show()
+        }
 
+        loginViewModel.isAuth.observe(this){ value ->
+            when (value) {
+                true -> openMainActivity()
+                false -> MaterialAlertDialogBuilder(this)
+                    .setTitle("uwuwuw")
+                    .setPositiveButton("OK"){ dialog, _ ->
+                        dialog.dismiss() // lo esconde
+                    }
+                    .setNegativeButton("CancelXD"){ dialog, _ ->
+                        dialog.cancel() // lo elimina
+
+                    }
+                    .show()
+                null -> Unit
+            }
+        }
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -36,8 +63,16 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
-        binding.loginButton.setOnClickListener { authenticate(register = false) }
+        binding.loginButton.setOnClickListener {
+            //authenticate(register = false)
+            loginViewModel.singInWithEmailAndPassword(auth, LoginData(
+                binding.emailEditText.text.toString(),
+                binding.passwordEditText.text.toString()))
+
+
+        }
         binding.createUserButton.setOnClickListener { authenticate(register = true) }
+        initObservers()
     }
 
     override fun onDestroy() {

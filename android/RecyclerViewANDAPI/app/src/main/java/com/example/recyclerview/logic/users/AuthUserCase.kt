@@ -6,7 +6,7 @@ import kotlinx.coroutines.tasks.await
 
 class LoginUserUseCase(val auth: FirebaseAuth) {
 
-    suspend fun invoke(email: String, password: String): Result<FirebaseUser> {
+    suspend operator fun invoke(email: String, password: String): Result<FirebaseUser> {
         return try {
             val user = auth.signInWithEmailAndPassword(email, password).await().user
             if (user != null) {
