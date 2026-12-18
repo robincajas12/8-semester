@@ -76,6 +76,7 @@ Response,noContent().build()
 Response.status(Status.NOT_FOUND).build
 Response.status(Satays.BAD_REQUEST).entity("Invalidad data").build()
 Response.ok(customer).header("X-custom-header", "value").build() ejemplo mandar las exepciones del java como encabecera
+el token jwt se manda en un header
 
 
 # MediaType 
@@ -86,8 +87,43 @@ Response.ok(customer).header("X-custom-header", "value").build() ejemplo mandar 
 .MULTIPART_FORM_DATA
 
 
+WebAppicationExeption(...)
+...> Response status
+NotFoundException
+BadRequest..
+ForbiddenEX.
+Not AutorizedEception
+InternalServerException
+ServiceUnavailableExeption
+ve laequivalencia a cada codigo  400 / 500
+@Provider
+CustomExeption implements ExetpionMapper<CustomExption> // tutorial de como crear una exception
+
+Ver que es un provider
 
 
+@AppicaltionPath("Api")
+class App exntesion Appliation{
+  @Override
+  public Set<Class<?>> getClasses(){
+    Set<Class<?>> classes= ...
+    classes.add(Api.class)
+    ..
+    ..
+    classes.add(provuder.ckass)
+  
+  } cuando es app SE cambiamos esto y retornar las lclases que tienen un serivcio rest y listar proveedores de contenido
+  con sistema EE esto es automaatico
+  
+}
+
+web.xml opcional
+<web-app>
+ <servlet> -name, mapping url pattern etc
+ 
+<web-app>
+
+tutorial de cuando se usa esto
 
 
 
